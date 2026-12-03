@@ -17,6 +17,9 @@ permissions:
 
 jobs:
   backup:
+    # The template has no database, so skip it here. Copies made from the
+    # template get their own repository name and still run the backup.
+    if: github.repository != 'jlmattos/lift-log-template'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
